@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = window.tailwind.config || {};
+      window.tailwind.config.darkMode = "class";
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .dark body {
+        background: linear-gradient(180deg, #2d333c, #111827);
+        color: #e6eef8;
+      }
+      .dark header {
+        background-color: #2f3742 !important;
+        border-bottom-color: rgba(255, 255, 255, 0.04);
+      }
+      .dark .bg-white {
+        background-color: rgba(255, 255, 255, 0.03) !important;
+      }
+      /* Applies to ALL dropdown menus */
+      #linesMenu .group:hover .dash,
+      #magMenu .group:hover .dash,
+      #resMenu .group:hover .dash,
+      #logMenu .group:hover .dash {
+        margin-left: -0.25rem;
+      }
+
+      .dropdown {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transition: max-height 0.35s ease, opacity 0.25s ease;
+      }
+
+      /* When open */
+      .dropdown.open {
+        opacity: 1;
+        max-height: 400px; /* enough to fully expand */
+      }
+
+      /* Force background colors for Recent Activity items so dark variant always applies */
+      .recent-item {
+        background-color: #f3f4f6 !important; /* light neutral-100 */
+      }
+      .recent-item:hover {
+        background-color: #e5e7eb !important; /* light neutral-200 */
+      }
+      .dark .recent-item {
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.05
+        ) !important; /* matches dark:bg-white/5 */
+      }
+      .dark .recent-item:hover {
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.1
+        ) !important; /* matches dark:hover:bg-white/10 */
+      }
+
+      /* Force background colors for Quick Stats items so dark variant always applies */
+      .quick-stat-item {
+        background-color: #f3f4f6 !important; /* light neutral-100 */
+      }
+      .dark .quick-stat-item {
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.05
+        ) !important; /* matches dark:bg-white/5 */
+      }
+
+      /* Force background colors for table rows so dark variant always applies */
+      .table-row {
+        background-color: transparent !important;
+      }
+      .table-row:hover {
+        background-color: #f9fafb !important; /* light neutral-50 */
+      }
+      .dark .table-row:hover {
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.05
+        ) !important; /* matches dark:hover:bg-white/5 */
+      }
+
+      /* Force table header and cell text colors for readability */
+      table thead th {
+        color: #374151 !important; /* light gray-700 */
+      }
+      table tbody td {
+        color: #4b5563 !important; /* light slate-600 */
+      }
+      .dark table thead th {
+        color: #e5e7eb !important; /* dark gray-200 */
+      }
+      .dark table tbody td {
+        color: #f3f4f6 !important; /* dark gray-100 */
+      }
+    </style>
+  </head>
+  <body class="flex min-h-screen bg-neutral-50 dark:bg-slate-900">
+    <div
+      id="overlay"
+      class="fixed inset-0 z-40 bg-black/50 lg:hidden hidden"
+    ></div>
+
+    <aside
+      id="sidebar"
+      class="fixed cursor-pointer left-0 top-0 z-50 h-screen w-72 bg-[#313a46] transition-transform -translate-x-full lg:translate-x-0"
+    >
+      <div class="flex h-full flex-col p-6">
+        <button
+          id="closeSidebarBtn"
+          class="absolute right-4 top-4 text-white/80 hover:text-white lg:hidden"
+        >
+          <i data-lucide="x"></i>
+        </button>
+
+        <div class="mb-8 flex items-center justify-center">
+          <img
+            src="assetsNew/logo.png"
+            alt="Monytest logo"
+            width="120"
+            class="object-cover"
+          />
+        </div>
+
+        <nav class="flex-1 space-y-2" id="sidebarNav">
+          <a
+            href="index.html"
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+          >
+            <i data-lucide="layout-dashboard"></i>
+            <span class="flex-1 text-left">Dashboard</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >3</span
+            >
+          </a>
+
+          <button
+            class="group cursor-pointer text-white flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+          >
+            <i data-lucide="wifi"></i>
+            <span class="flex-1 text-left">Online now</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >0</span
+            >
+          </button>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+            data-menu-target="linesMenu"
+          >
+            <i data-lucide="user-round"></i>
+            <span class="flex-1 text-left">Lines</span>
+            <i data-lucide="chevron-down" id="linesMenuIcon"></i>
+          </button>
+
+          <!-- Dropdown -->
+          <div id="linesMenu" class="dropdown ml-8 space-y-2">
+            <div class="relative">
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <div class="space-y-4 pl-1">
+                <!-- Trial Line -->
+                <a href="trial-line.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Trial Line</span
+                  >
+                </a>
+
+                <!-- Add Line -->
+                <a href="add-line.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Add Line</span
+                  >
+                </a>
+
+                <!-- Manage Line -->
+                <a href="manage-line.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Manage Line</span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+            data-menu-target="magMenu"
+          >
+            <i data-lucide="tv"></i>
+            <span class="flex-1 text-left">Mag</span>
+            <i data-lucide="chevron-down" id="magMenuIcon"></i>
+          </button>
+
+          <div id="magMenu" class="dropdown ml-10 space-y-2">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-4 pl-1">
+                <!-- item -->
+                <a href="add-mag.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Add Mag</span
+                  >
+                </a>
+
+                <a href="manage-mag.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Manage Mag</span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+            data-menu-target="resMenu"
+          >
+            <i data-lucide="user-round-search"></i>
+            <span class="flex-1 text-left">Resellers</span>
+            <i data-lucide="chevron-down" id="resMenuIcon"></i>
+          </button>
+
+          <div id="resMenu" class="dropdown ml-10">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-4 pl-1">
+                <!-- item -->
+                <a href="add-reseller.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Add SubReseller
+                  </span>
+                </a>
+
+                <a href="manage-reseller.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Manage SubReseller
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+            data-menu-target="logMenu"
+          >
+            <i data-lucide="clock-3"></i>
+            <span class="flex-1 text-left">Log</span>
+            <i data-lucide="chevron-down" id="logMenuIcon"></i>
+          </button>
+
+          <div id="logMenu" class="dropdown ml-10">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-3 pl-1">
+                <!-- Credit Log -->
+                <a href="credit-log.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Credit Log
+                  </span>
+                </a>
+
+                <a href="activity-log.html" class="flex items-center gap-2 group cursor-pointer">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Activity Log
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="tools.html"
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+          >
+            <i data-lucide="wrench"></i>
+            <span class="flex-1 text-left">Tools</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >New</span
+            >
+          </a>
+        </nav>
+
+        <div class="mt-auto space-y-3">
+          <div
+            class="rounded-xl bg-black/10 dark:bg-black/20 p-4 backdrop-blur-sm"
+          >
+            <div class="mb-2 flex items-center justify-between text-white">
+              <span class="text-xs font-medium">Credit Balance</span>
+              <span class="text-2xl font-bold">9</span>
+            </div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-white/20">
+              <div
+                class="h-full w-1/3 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400"
+              ></div>
+            </div>
+          </div>
+          <button
+            class="flex text-white w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all hover:bg-white/10 hover:text-white"
+          >
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 lg:pl-72">
+      <!-- Header -->
+       <header
+        class="sticky top-0 z-30 border-b backdrop-blur-md border-neutral-200 dark:border-slate-700"
+      >
+        <div class="flex h-16 items-center justify-between px-4 md:px-8">
+          <div class="flex items-center gap-3 md:gap-4">
+            <button
+              id="openSidebarBtn"
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:bg-violet-50"
+            >
+              <i data-lucide="menu"></i>
+            </button>
+
+            <div class="relative hidden sm:block">
+              <i
+                data-lucide="search"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+              ></i>
+              <input
+                type="search"
+                placeholder="Search anything..."
+                class="w-60 rounded-xl bg-white py-2 pl-10 pr-4 text-sm transition-all focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 md:w-80"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 md:gap-3">
+            <button
+              id="btnApps"
+              aria-controls="appsPanel"
+              aria-expanded="false"
+              aria-label="Apps"
+              title="Apps"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="grid"></i>
+            </button>
+
+            <button
+              id="btnSettings"
+              aria-controls="settingsPanel"
+              aria-expanded="false"
+              aria-label="Settings"
+              title="Settings"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="settings"></i>
+            </button>
+
+            <button
+              id="btnDark"
+              aria-pressed="false"
+              aria-label="Toggle dark"
+              title="Toggle dark mode"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="moon"></i>
+            </button>
+
+            <button
+              id="btnFull"
+              aria-pressed="false"
+              aria-label="Fullscreen"
+              title="Fullscreen"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="maximize"></i>
+            </button>
+
+            <div
+              class="flex items-center gap-3 bg-white rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.05)] px-5 py-2"
+            >
+              <!-- Logo -->
+              <img src="assetsNew/logo.png" class="w-10 h-10 object-contain" />
+
+              <!-- Text -->
+              <div>
+                <div class="font-semibold text-sm leading-tight">MonyTest</div>
+                <div class="text-gray-400 text-xs">Resellers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6">
+        <div
+          class="w-full rounded-3xl overflow-hidden relative shadow-xl bg-[#0F172A]"
+        >
+          <!-- ORANGE ATMOSPHERE BACKGROUND -->
+          <div class="absolute inset-0">
+            <img
+              src="assetsNew/rocket.png"
+              class="w-full h-full object-cover opacity-95"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-[#0F172A]/80 via-[#0F172A]/40 to-transparent"
+            ></div>
+          </div>
+
+          <!-- CONTENT -->
+          <div
+            class="relative px-8 py-6 flex flex-col lg:flex-row items-center justify-between lg:h-[220px] h-auto"
+          >
+            <!-- LEFT TEXT -->
+            <div class="text-left text-white max-w-[55%]">
+              <h2 class="font-bold text-[22px] flex items-center gap-2">
+                👋
+                <span
+                  >Welcome back,
+                  <span class="text-orange-300">MonyTest!</span></span
+                >
+              </h2>
+
+              <p class="text-gray-300 mt-2 text-[13px]">
+                Manage your IPTV reseller network with ease. Here's a quick
+                overview.
+              </p>
+
+              <!-- BUTTONS -->
+              <div class="flex gap-3 mt-4">
+                <!-- ADD LINE -->
+                <button
+                  class="flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-400 text-white px-5 py-2 rounded-2xl font-semibold shadow-[0_0_25px_rgba(255,140,0,0.3)] hover:opacity-95 transition"
+                >
+                  <i data-lucide="plus"></i>
+                  Add Line
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECOND SECTION -->
+        <section class="mt-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- CARD 1 -->
+            <div
+              class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] p-6 transition hover:-translate-y-[2px]"
+            >
+              <p class="dark:text-gray-200 text-sm">Online Streams</p>
+
+              <span
+                class="inline-block mt-2 px-3 py-1 text-xs rounded-full bg-emerald-900/50 text-emerald-300"
+              >
+                Live
+              </span>
+
+              <div class="mt-4 dark:text-white text-[28px] font-bold">
+                116
+                <span class="dark:text-gray-300 text-xl font-normal"
+                  >/ 191</span
+                >
+              </div>
+
+              <div
+                class="mt-5 flex items-center gap-2 text-emerald-400 text-xs"
+              >
+                <i data-lucide="trending-up" class="w-3 h-3"></i>
+                4% since yesterday
+              </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div
+              class="rounded-3xl border border-white/10 bg-gradient-to-b from-blue-900/30 to-blue-900/10 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] p-6 transition hover:-translate-y-[2px] relative overflow-hidden"
+            >
+              <div
+                class="absolute bottom-0 left-0 right-0 h-[5px] bg-blue-400/70 blur-md"
+              ></div>
+
+              <div class="flex items-center justify-between">
+                <p class="dark:text-gray-200 text-sm">Online Users</p>
+
+                <span
+                  class="px-3 py-1 text-xs rounded-full bg-blue-800/60 text-blue-200"
+                >
+                  Active
+                </span>
+              </div>
+
+              <div class="mt-4 dark:text-white text-[30px] font-bold">
+                300
+                <span class="dark:text-gray-300 text-xl font-normal"
+                  >/ 1470</span
+                >
+              </div>
+
+              <div
+                class="mt-5 flex items-center gap-2 text-emerald-400 text-xs"
+              >
+                <i data-lucide="trending-up" class="w-3 h-3"></i>
+                10% this week
+              </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div
+              class="rounded-3xl border border-white/10 bg-gradient-to-b from-orange-900/30 to-orange-900/10 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] p-6 transition hover:-translate-y-[2px]"
+            >
+              <p class="dark:text-gray-200 text-sm">Online Connections</p>
+
+              <span
+                class="inline-block mt-2 px-3 py-1 text-xs rounded-full bg-orange-900/60 text-orange-300"
+              >
+                Stable
+              </span>
+
+              <div class="mt-4 dark:text-white text-[28px] font-bold">
+                400
+                <span class="dark:text-gray-300 text-xl font-normal">/ ∞</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-2 text-orange-300 text-xs">
+                <span class="w-2 h-2 bg-orange-300 rounded-full"></span>
+                normal load
+              </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div
+              class="rounded-3xl border border-white/10 bg-gradient-to-b from-rose-900/30 to-rose-900/10 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] p-6 transition hover:-translate-y-[2px]"
+            >
+              <div class="flex items-center justify-between">
+                <p class="dark:text-gray-200 text-sm">Credit Balance</p>
+
+                <span
+                  class="px-3 py-1 text-xs rounded-full bg-rose-900/60 text-rose-200"
+                >
+                  Wallet
+                </span>
+              </div>
+
+              <!-- BALANCE -->
+              <div class="mt-4 dark:text-white text-[34px] font-bold">
+                98
+                <span class="dark:text-gray-300 text-lg font-normal">
+                  credits</span
+                >
+              </div>
+
+              <!-- STATUS -->
+              <div
+                class="mt-4 flex items-center gap-2 text-emerald-400 text-xs"
+              >
+                <i data-lucide="trending-up" class="w-3 h-3"></i>
+                Balance stable
+              </div>
+
+              <!-- THRESHOLD BAR -->
+              <div class="mt-5">
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div
+                    class="h-full w-[65%] bg-gradient-to-r from-rose-400 to-orange-300"
+                  ></div>
+                </div>
+
+                <div
+                  class="mt-2 flex justify-between text-[11px] text-gray-400"
+                >
+                  <span>0</span>
+                  <span>200 max</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div
+            class="col-span-9 rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] p-6"
+          >
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="dark:text-white font-semibold text-lg">
+                Recent Activity
+              </h3>
+              <a
+                href="#"
+                class="text-violet-400 hover:text-violet-300 text-sm font-medium"
+                >View All <span class="ml-1">→</span></a
+              >
+            </div>
+
+            <div class="space-y-4">
+              <!-- Activity Item 1 -->
+              <div
+                class="flex items-center justify-between p-4 rounded-2xl recent-item bg-neutral-100 dark:bg-white/5 hover:bg-neutral-200 dark:hover:bg-white/10 transition"
+              >
+                <div class="flex items-center gap-4 flex-1">
+                  <div
+                    class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-semibold text-sm"
+                  >
+                    L
+                  </div>
+                  <div class="flex-1">
+                    <p class="dark:text-white font-medium text-sm">
+                      Line added
+                    </p>
+                    <p class="dark:text-gray-400 text-xs">aCSifi954</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="dark:text-gray-400 text-xs">25 min ago</p>
+                  <p class="dark:text-gray-500 text-xs mt-1">🇺🇸 New York, US</p>
+                </div>
+              </div>
+
+              <!-- Activity Item 2 -->
+              <div
+                class="flex items-center justify-between p-4 rounded-2xl recent-item bg-neutral-100 dark:bg-white/5 hover:bg-neutral-200 dark:hover:bg-white/10 transition"
+              >
+                <div class="flex items-center gap-4 flex-1">
+                  <div
+                    class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white"
+                  >
+                    <i data-lucide="user"></i>
+                  </div>
+                  <div class="flex-1">
+                    <p class="dark:text-white font-medium text-sm">
+                      User connected
+                    </p>
+                    <p class="text-emerald-400 text-xs font-medium">+50</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-gray-400 text-xs">3 hours ago</p>
+                  <p class="text-gray-500 text-xs mt-1">🇺🇸 Austin, US</p>
+                </div>
+              </div>
+
+              <!-- Activity Item 3 -->
+              <div
+                class="flex items-center justify-between p-4 rounded-2xl recent-item bg-neutral-100 dark:bg-white/5 hover:bg-neutral-200 dark:hover:bg-white/10 transition"
+              >
+                <div class="flex items-center gap-4 flex-1">
+                  <div
+                    class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 flex items-center justify-center text-white"
+                  >
+                    <i data-lucide="credit-card"></i>
+                  </div>
+                  <div class="flex-1">
+                    <p class="dark:text-white font-medium text-sm">
+                      Credits recharged
+                    </p>
+                    <p class="text-emerald-400 text-xs font-medium">+50</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-gray-400 text-xs">1 day ago</p>
+                  <p class="text-gray-500 text-xs mt-1">🇹🇷 Istanbul, TR</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-span-3 rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] p-6"
+          >
+            <h3 class="dark:text-white font-semibold text-lg mb-4">
+              Quick Stats
+            </h3>
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl quick-stat-item bg-white/5">
+                <p class="dark:text-gray-400 text-xs mb-2">Total Users</p>
+                <p class="dark:text-white text-2xl font-bold">1,470</p>
+              </div>
+              <div class="p-4 rounded-2xl quick-stat-item bg-white/5">
+                <p class="dark:text-gray-400 text-xs mb-2">Active Lines</p>
+                <p class="dark:text-white text-2xl font-bold">116</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOURTH SECTION - Expiring & Expired Tables -->
+        <section class="mx-auto pt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Expiring Soon Table -->
+          <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold text-lg dark:text-white">Expiring Soon (2)</h3>
+              <a href="#" class="text-violet-600 hover:text-violet-500 dark:text-violet-400 dark:hover:text-violet-300 text-sm font-medium">View All</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b border-neutral-200 dark:border-white/10">
+                    <th class="text-left py-3 px-3 font-semibold text-slate-700 dark:text-gray-200">ID</th>
+                    <th class="text-left py-3 px-3 font-semibold text-slate-700 dark:text-gray-200">Name</th>
+                    <th class="text-left py-3 px-3 font-semibold text-slate-700 dark:text-gray-200">Reseller</th>
+                    <th class="text-left py-3 px-3 font-semibold text-slate-700 dark:text-gray-200">Expiry Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-neutral-200 dark:border-white/10 table-row transition">
+                    <td class="py-3 px-3">
+                      <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-2"></span>01
+                    </td>
+                    <td class="py-3 px-3 text-slate-900 dark:text-white font-medium">john123</td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-gray-300">monystore</td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-gray-300">2 days left</td>
+                  </tr>
+                  <tr class="table-row transition">
+                    <td class="py-3 px-3">
+                      <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-2"></span>02
+                    </td>
+                    <td class="py-3 px-3 text-slate-900 dark:text-white font-medium">testline</td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-gray-300">reseller77</td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-gray-300">5 days left</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Expired Table -->
+          <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 backdrop-blur-xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold text-lg dark:text-white">Expired (1)</h3>
+              <a href="#" class="text-violet-600 hover:text-violet-500 dark:text-violet-400 dark:hover:text-violet-300 text-sm font-medium">View All</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="border-b border-neutral-200 dark:border-white/10">
+                    <th class="text-left py-3 px-3 font-semibold text-slate-700 dark:text-gray-200">ID</th>
+                    <th class="text-left py-3 px-3 font-semibold text-slate-700 dark:text-gray-200">Name</th>
+                    <th class="text-left py-3 px-3 font-semibold text-slate-700 dark:text-gray-200">Reseller</th>
+                    <th class="text-left py-3 px-3 font-semibold text-slate-700 dark:text-gray-200">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="table-row transition">
+                    <td class="py-3 px-3">
+                      <span class="inline-block w-2 h-2 rounded-full bg-rose-400 mr-2"></span>03
+                    </td>
+                    <td class="py-3 px-3 text-slate-900 dark:text-white font-medium">olduser</td>
+                    <td class="py-3 px-3 text-slate-600 dark:text-gray-300">iptstore</td>
+                    <td class="py-3 px-3">
+                      <span class="inline-block px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-200 text-xs font-medium">Expiring</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+    <script>
+      // Initialize lucide icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // Sidebar toggle
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+      const openBtn = document.getElementById("openSidebarBtn");
+      const closeBtn = document.getElementById("closeSidebarBtn");
+      function toggleMenu(id) {
+        const menu = document.getElementById(id);
+        const icon = document.getElementById(id + "Icon");
+
+        // close all menus
+        document.querySelectorAll(".dropdown").forEach((m) => {
+          if (m.id !== id) m.classList.remove("open", "opacity-100");
+          if (m.id !== id) m.classList.add("opacity-0");
+        });
+
+        // reset all chevrons
+        document
+          .querySelectorAll('[id$="Icon"]')
+          .forEach((ic) => ic.classList.remove("rotate-180"));
+
+        // toggle current one
+        const isOpen = menu.classList.contains("open");
+
+        if (!isOpen) {
+          menu.classList.add("open", "opacity-100");
+          menu.classList.remove("opacity-0");
+          icon.classList.add("rotate-180");
+        } else {
+          menu.classList.remove("open", "opacity-100");
+          menu.classList.add("opacity-0");
+        }
+
+        lucide.createIcons();
+      }
+
+      function openSidebar() {
+        sidebar.classList.remove("-translate-x-full");
+        overlay.classList.remove("hidden");
+      }
+      function closeSidebar() {
+        sidebar.classList.add("-translate-x-full");
+        overlay.classList.add("hidden");
+      }
+
+      openBtn && openBtn.addEventListener("click", openSidebar);
+      closeBtn && closeBtn.addEventListener("click", closeSidebar);
+      overlay && overlay.addEventListener("click", closeSidebar);
+
+      // Bind sidebar dropdowns (open on click)
+      document.querySelectorAll("[data-menu-target]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute("data-menu-target");
+          if (id) toggleMenu(id);
+        });
+      });
+
+      // Small helper for copy buttons (copies username text)
+      document.querySelectorAll("button").forEach((btn) => {
+        const icon = btn.querySelector('[data-lucide="copy"]');
+        if (icon) {
+          btn.addEventListener("click", () => {
+            const username = btn
+              .closest("tr")
+              ?.querySelector("td:nth-child(2) span")?.textContent;
+            if (username) navigator.clipboard?.writeText(username);
+          });
+        }
+      });
+
+      // Header controls: Apps, Settings, Dark mode, Fullscreen
+      document.addEventListener("DOMContentLoaded", () => {
+        const btnApps = document.getElementById("btnApps");
+        const btnSettings = document.getElementById("btnSettings");
+        const btnDark = document.getElementById("btnDark");
+        const btnFull = document.getElementById("btnFull");
+        const appsPanel = document.getElementById("appsPanel");
+        const settingsPanel = document.getElementById("settingsPanel");
+
+        const closePanels = () => {
+          appsPanel && appsPanel.classList.add("hidden");
+          settingsPanel && settingsPanel.classList.add("hidden");
+          btnApps && btnApps.setAttribute("aria-expanded", "false");
+          btnSettings && btnSettings.setAttribute("aria-expanded", "false");
+        };
+
+        const togglePanel = (panel, button) => {
+          if (!panel || !button) return;
+          const isHidden = panel.classList.contains("hidden");
+          closePanels();
+          if (isHidden) {
+            panel.classList.remove("hidden");
+            button.setAttribute("aria-expanded", "true");
+          } else {
+            panel.classList.add("hidden");
+            button.setAttribute("aria-expanded", "false");
+          }
+          lucide.createIcons();
+        };
+
+        btnApps &&
+          btnApps.addEventListener("click", (e) => {
+            e.stopPropagation();
+            togglePanel(appsPanel, btnApps);
+          });
+        btnSettings &&
+          btnSettings.addEventListener("click", (e) => {
+            e.stopPropagation();
+            togglePanel(settingsPanel, btnSettings);
+          });
+
+        document.addEventListener("click", (e) => {
+          if (
+            appsPanel &&
+            !appsPanel.contains(e.target) &&
+            e.target !== btnApps &&
+            settingsPanel &&
+            !settingsPanel.contains(e.target) &&
+            e.target !== btnSettings
+          ) {
+            closePanels();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closePanels();
+        });
+
+        // Dark mode
+        const applyTheme = (theme) => {
+          if (theme === "dark") {
+            document.documentElement.classList.add("dark");
+            if (btnDark) btnDark.setAttribute("aria-pressed", "true");
+            if (btnDark) {
+              const icon = btnDark.querySelector("i");
+              icon && icon.setAttribute("data-lucide", "sun");
+            }
+          } else {
+            document.documentElement.classList.remove("dark");
+            if (btnDark) btnDark.setAttribute("aria-pressed", "false");
+            if (btnDark) {
+              const icon = btnDark.querySelector("i");
+              icon && icon.setAttribute("data-lucide", "moon");
+            }
+          }
+          lucide.createIcons();
+        };
+
+        const stored = localStorage.getItem("theme");
+        if (stored) applyTheme(stored);
+        else {
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+
+        btnDark &&
+          btnDark.addEventListener("click", () => {
+            const isDark = document.documentElement.classList.toggle("dark");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+            applyTheme(isDark ? "dark" : "light");
+          });
+
+        // Fullscreen toggle
+        const fsIcon = btnFull && btnFull.querySelector("i");
+        const updateFsIcon = () => {
+          if (document.fullscreenElement) {
+            fsIcon && fsIcon.setAttribute("data-lucide", "minimize-2");
+          } else {
+            fsIcon && fsIcon.setAttribute("data-lucide", "maximize");
+          }
+          lucide.createIcons();
+        };
+        btnFull &&
+          btnFull.addEventListener("click", async () => {
+            try {
+              if (!document.fullscreenElement) {
+                await document.documentElement.requestFullscreen();
+              } else {
+                await document.exitFullscreen();
+              }
+            } catch (err) {
+              console.warn(err);
+            }
+            updateFsIcon();
+          });
+        document.addEventListener("fullscreenchange", updateFsIcon);
+
+        const notifToggle = document.getElementById("notifToggle");
+        const densityToggle = document.getElementById("densityToggle");
+        if (notifToggle) {
+          notifToggle.checked = localStorage.getItem("notif") === "1";
+          notifToggle.addEventListener("change", () => {
+            localStorage.setItem("notif", notifToggle.checked ? "1" : "0");
+          });
+        }
+        if (densityToggle) {
+          densityToggle.checked = localStorage.getItem("density") === "1";
+          densityToggle.addEventListener("change", () => {
+            localStorage.setItem("density", densityToggle.checked ? "1" : "0");
+          });
+        }
+      });
+
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

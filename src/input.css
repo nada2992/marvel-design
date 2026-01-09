@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.dark body {
+  background: linear-gradient(180deg, #2d333c, #313a46);
+  color: #e6eef8;
+}
+.dark header {
+  background-color: #2f3742 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+}
+.dark .bg-white {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+/* Applies to ALL dropdown menus */
+#linesMenu .group:hover .dash,
+#magMenu .group:hover .dash,
+#resMenu .group:hover .dash,
+#logMenu .group:hover .dash {
+  margin-left: -0.25rem;
+}
+
+.dropdown {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+
+/* When open */
+.dropdown.open {
+  opacity: 1;
+  max-height: 400px; /* enough to fully expand */
+}
+
+@media (min-width: 1024px) {
+  #sidebar.collapsed {
+    width: 80px;
+  }
+
+  /* hide text & extras */
+  #sidebar.collapsed .mb-8,
+  #sidebar.collapsed nav span,
+  #sidebar.collapsed .dash,
+  #sidebar.collapsed .dropdown {
+    display: none !important;
+  }
+
+  /* Hide last icon (chevron) in dropdown buttons when collapsed */
+  #sidebar.collapsed button[data-menu-target] svg:last-of-type {
+    display: none !important;
+  }
+
+  /* NAV ITEM BUTTON AREA (SQUARE) */
+  #sidebar.collapsed nav a,
+  #sidebar.collapsed nav button {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 45px !important;
+    border-radius: 10px !important; /* << square */
+  }
+
+  /* ICON SIZE */
+  #sidebar.collapsed nav svg {
+    width: 24px !important;
+  }
+
+  /* ACTIVE = ORANGE SQUARE */
+  #sidebar.collapsed nav .bg-gradient-to-br {
+    background: #ff7a2f !important;
+    border-radius: 6px !important; /* << square */
+  }
+
+  /* HOVER = SOFT SQUARE */
+
+  #sidebar.collapsed nav a:hover,
+  #sidebar.collapsed nav button:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-radius: 6px !important; /* << square */
+    color: white !important;
+  }
+
+  /* SHOW DROPDOWN ON HOVER */
+  /* Hover dropdown when collapsed */
+  /* --- COLLAPSED DROPDOWN FLOAT MENU --- */
+
+  #sidebar.collapsed .dropdown {
+    position: absolute;
+    left: 80px;
+    top: 0;
+    min-width: 200px;
+    background: #313a46;
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    display: none;
+    z-index: 9999;
+  }
+
+  /* show dropdown when hovering the button */
+  #sidebar.collapsed button[data-menu-target]:hover + .dropdown {
+    display: block;
+  }
+
+  /* reset Tailwind hover colors inside menu */
+  #sidebar.collapsed .dropdown span {
+    color: #cbd5e1;
+  }
+  #sidebar.collapsed .dropdown a:hover span {
+    color: white;
+  }
+  /* LOGOUT KEEP ICON ONLY */
+  #sidebar.collapsed .mt-auto > div {
+    display: none !important;
+  }
+
+  #sidebar.collapsed .mt-auto button {
+    justify-content: center !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+  }
+
+  #sidebar.collapsed .mt-auto svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  /* MAIN SHIFT */
+  .main-wrapper {
+    padding-left: 18rem;
+    transition: padding-left 0.25s ease;
+  }
+
+  #sidebar.collapsed ~ .main-wrapper {
+    padding-left: 72px;
+  }
+  #sidebar.collapsed button[data-menu-target] {
+    position: relative;
+  }
+
+  /* popup box */
+  #sidebar.collapsed .dropdown {
+    position: absolute;
+    top: 50%;
+    left: 80px;
+    transform: translateY(-50%);
+    min-width: 210px;
+    background: #1f2230;
+    border-radius: 12px;
+    padding: 14px 14px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    display: none;
+    z-index: 9999;
+  }
+
+  /* show on hover */
+  #sidebar.collapsed button[data-menu-target]:hover + .dropdown {
+    display: block;
+  }
+
+  /* layout */
+  #sidebar.collapsed .dropdown-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* title */
+  #sidebar.collapsed .dropdown-title {
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* links */
+  #sidebar.collapsed .dropdown a {
+    color: #cbd5e1;
+    font-size: 14px;
+  }
+
+  #sidebar.collapsed .dropdown a:hover {
+    color: white;
+  }
+  #world-map {
+    width: 900px;
+  }
+}

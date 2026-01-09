@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="src/input.css" />
+    <style>
+      .main-content {
+        background: #ffffff;
+        border: 2px solid #e6eef8;
+      }
+
+      .dark .main-content {
+        background: #313a46;
+        border: 2px solid #313a34;
+      }
+    </style>
+  </head>
+  <body class="flex min-h-screen bg-neutral-50 dark:bg-slate-900">
+    <div
+      id="overlay"
+      class="fixed inset-0 z-40 bg-black/50 lg:hidden hidden"
+    ></div>
+
+    <!-- Sidebar Component -->
+    <aside
+      id="sidebar"
+      class="fixed overflow-scroll lg:overflow-hidden h-screen left-0 top-0 z-50 w-72 bg-[#313a46] transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl"
+    >
+      <div class="flex flex-col p-6">
+        <button
+          id="closeSidebarBtn"
+          class="absolute left-4 top-4 text-white/80 hover:text-white lg:hidden"
+        >
+          <i data-lucide="x"></i>
+        </button>
+
+        <div class="mb-8 flex items-center justify-center">
+          <img
+            src="assetsNew/logo.png"
+            alt="Monytest logo"
+            width="120"
+            class="object-cover"
+          />
+        </div>
+
+        <nav class="flex-1 space-y-2" id="sidebarNav">
+          <a
+            href="index.html"
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+          >
+            <i data-lucide="layout-dashboard"></i>
+            <span class="flex-1 text-left">Dashboard</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >3</span
+            >
+          </a>
+
+          <button
+            class="group cursor-pointer text-white flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            <i data-lucide="wifi"></i>
+            <span class="flex-1 text-left">Online now</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >0</span
+            >
+          </button>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+            data-menu-target="linesMenu"
+          >
+            <i data-lucide="user-round"></i>
+            <span class="flex-1 text-left">Lines</span>
+            <i data-lucide="chevron-down" id="linesMenuIcon"></i>
+          </button>
+
+          <!-- Dropdown -->
+          <div id="linesMenu" class="dropdown ml-8 space-y-2">
+            <div class="relative">
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <div class="space-y-4 pl-1">
+                <!-- Trial Line -->
+                <a href="trial-line.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Trial Line</span
+                  >
+                </a>
+
+                <!-- Add Line -->
+                <a href="add-line.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Add Line</span
+                  >
+                </a>
+
+                <!-- Manage Line -->
+                <a
+                  href="manage-line.html"
+                  class="flex items-center gap-2 group"
+                >
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Manage Line</span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+            data-menu-target="magMenu"
+          >
+            <i data-lucide="tv"></i>
+            <span class="flex-1 text-left">Mag</span>
+            <i data-lucide="chevron-down" id="magMenuIcon"></i>
+          </button>
+
+          <div id="magMenu" class="dropdown ml-10 space-y-2">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-4 pl-1">
+                <!-- item -->
+                <a href="add-mag.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Add Mag</span
+                  >
+                </a>
+
+                <a href="manage-mag.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Manage Mag</span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+            data-menu-target="resMenu"
+          >
+            <i data-lucide="user-round-search"></i>
+            <span class="flex-1 text-left">Resellers</span>
+            <i data-lucide="chevron-down" id="resMenuIcon"></i>
+          </button>
+
+          <div id="resMenu" class="dropdown ml-10">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-4 pl-1">
+                <!-- item -->
+                <a
+                  href="add-reseller.html"
+                  class="flex items-center gap-2 group"
+                >
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Add SubReseller
+                  </span>
+                </a>
+
+                <a
+                  href="manage-reseller.html"
+                  class="flex items-center gap-2 group"
+                >
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Manage SubReseller
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+            data-menu-target="logMenu"
+          >
+            <i data-lucide="clock-3"></i>
+            <span class="flex-1 text-left">Log</span>
+            <i data-lucide="chevron-down" id="logMenuIcon"></i>
+          </button>
+
+          <div id="logMenu" class="dropdown ml-10">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-3 pl-1">
+                <!-- Credit Log -->
+                <a href="credit-log.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Credit Log
+                  </span>
+                </a>
+
+                <a
+                  href="activity-log.html"
+                  class="flex items-center gap-2 group"
+                >
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Activity Log
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="tools.html"
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            <i data-lucide="wrench"></i>
+            <span class="flex-1 text-left">Tools</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >New</span
+            >
+          </a>
+        </nav>
+
+        <div class="mt-auto space-y-3">
+          <div
+            class="rounded-xl bg-black/10 dark:bg-black/20 p-4 backdrop-blur-sm"
+          >
+            <div class="mb-2 flex items-center justify-between text-white">
+              <span class="text-xs font-medium">Credit Balance</span>
+              <span class="text-2xl font-bold">9</span>
+            </div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-white/20">
+              <div
+                class="h-full w-1/3 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400"
+              ></div>
+            </div>
+          </div>
+          <button
+            class="flex text-white w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all hover:bg-white/10 hover:text-white"
+          >
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Navbar Component -->
+    <div class="flex-1 lg:pl-72 flex flex-col main-wrapper">
+      <!-- Header -->
+      <header
+        class="sticky top-0 z-30 border-b backdrop-blur-md border-neutral-200 dark:border-slate-700"
+      >
+        <div class="flex h-16 items-center justify-between px-4 md:px-8">
+          <div class="flex items-center gap-3 md:gap-4">
+            <button
+              id="openSidebarBtn"
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:bg-violet-50"
+            >
+              <i data-lucide="menu"></i>
+            </button>
+
+            <div class="relative hidden sm:block">
+              <i
+                data-lucide="search"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+              ></i>
+              <input
+                type="search"
+                placeholder="Search anything..."
+                class="w-60 rounded-xl bg-white py-2 pl-10 pr-4 text-sm transition-all focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 md:w-80"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 md:gap-3">
+            <button
+              id="btnApps"
+              aria-controls="appsPanel"
+              aria-expanded="false"
+              aria-label="Apps"
+              title="Apps"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="grid"></i>
+            </button>
+
+            <button
+              id="btnSettings"
+              aria-controls="settingsPanel"
+              aria-expanded="false"
+              aria-label="Settings"
+              title="Settings"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="settings"></i>
+            </button>
+
+            <button
+              id="btnDark"
+              aria-pressed="false"
+              aria-label="Toggle dark"
+              title="Toggle dark mode"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="moon"></i>
+            </button>
+
+            <button
+              id="btnFull"
+              aria-pressed="false"
+              aria-label="Fullscreen"
+              title="Fullscreen"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="maximize"></i>
+            </button>
+
+            <div
+              class="flex items-center gap-3 bg-white rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.05)] px-5 py-2"
+            >
+              <!-- Logo -->
+              <img src="assetsNew/logo.png" class="w-10 h-10 object-contain" />
+
+              <!-- Text -->
+              <div>
+                <div class="font-semibold text-sm leading-tight">MonyTest</div>
+                <div class="text-gray-400 text-xs">Resellers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-6 flex items-center justify-center">
+        <!-- Low Credit Balance Modal -->
+        <div class="main rounded-3xl p-8 shadow-2xl w-full">
+          <!-- Warning Icon -->
+          <div class="flex justify-center mb-6">
+            <div class="relative">
+              <div
+                class="w-20 h-20 rounded-full bg-orange-500/20 flex items-center justify-center animate-pulse"
+              >
+                <div
+                  class="w-16 h-16 rounded-full bg-orange-500/30 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-10 h-10 text-orange-400"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="3"
+                      d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <div
+                class="absolute inset-0 w-20 h-20 rounded-full bg-orange-400/20 blur-xl animate-pulse"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Title and Subtitle -->
+          <div class="text-center mb-8">
+            <h1
+              class="text-3xl font-bold mb-3"
+              style="color: var(--title-color) !important"
+            >
+              Low Credit Balance
+            </h1>
+            <p
+              class="dark:text-gray-300 text-sm leading-relaxed"
+              style="color: var(--subtitle-color) !important"
+            >
+              Your account credit is below the minimum required to continue
+              operations.
+            </p>
+          </div>
+
+          <!-- Credit Display -->
+          <div class="main-content rounded-2xl p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+              <div>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-1">
+                  Current Credit
+                </p>
+                <p class="text-3xl font-bold">3</p>
+              </div>
+              <div class="text-right">
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-1">
+                  Minimum Required
+                </p>
+                <p
+                  class="text-3xl font-bold text-orange-500 dark:text-orange-400"
+                >
+                  5
+                </p>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="relative">
+              <div
+                class="h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
+              >
+                <div
+                  class="h-full w-3/5 bg-gradient-to-r from-orange-500 to-orange-400 rounded-full relative"
+                >
+                  <div
+                    class="absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 w-5 h-5 bg-orange-400 rounded-full shadow-lg shadow-orange-400/50"
+                  ></div>
+                </div>
+              </div>
+              <div class="flex justify-between mt-2">
+                <span class="text-xs text-gray-500 dark:text-gray-400">3</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400">5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Status List -->
+          <div class="mb-8">
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-orange-400 mt-2 flex-shrink-0"
+                ></div>
+                <span class="text-gray-600 dark:text-gray-300 text-sm"
+                  >Creating new lines is disabled</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-orange-400 mt-2 flex-shrink-0"
+                ></div>
+                <span class="text-gray-600 dark:text-gray-300 text-sm"
+                  >Activating codes is temporarily blocked</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <div
+                  class="w-2 h-2 rounded-full bg-orange-400 mt-2 flex-shrink-0"
+                ></div>
+                <span class="text-gray-600 dark:text-gray-300 text-sm"
+                  >Existing services remain active</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-3">
+            <button
+              class="cursor-pointer w-full bg-gradient-to-r from-orange-500 to-orange-400 text-white font-semibold py-3 px-6 rounded-xl hover:from-orange-600 hover:to-orange-500 transition-all duration-200 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40"
+            >
+              Recharge Credit
+            </button>
+            <button
+              class="cursor-pointer w-full bg-gray-800 text-white font-semibold py-3 px-6 rounded-xl border border-gray-600 hover:bg-gray-700 transition-all duration-200"
+            >
+              Contact Support
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

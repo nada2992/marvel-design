@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="src/input.css" />
+
+    <style>
+      .main-content {
+        background: #ffffff;
+        border: 2px solid #e6eef8;
+      }
+
+      .dark .main-content {
+        background: #313a46;
+        border: 2px solid #313a34;
+      }
+
+      .credit-text {
+        color: #313a46;
+      }
+
+      .dark .credit-text {
+        color: #94a3b8;
+      }
+
+      .input-color {
+        background: #ffffff;
+        border: 2px solid #e6eef8;
+        color: #000000;
+      }
+
+      .dark .input-color {
+        background: #2d333c;
+        border: 2px solid #313a34;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+
+  <body class="flex min-h-screen bg-neutral-50 dark:bg-slate-900">
+    <div
+      id="overlay"
+      class="fixed inset-0 z-40 bg-black/50 lg:hidden hidden"
+    ></div>
+
+    <!-- Sidebar Component -->
+    <aside
+      id="sidebar"
+      class="fixed overflow-scroll lg:overflow-hidden h-screen left-0 top-0 z-50 w-72 bg-[#313a46] transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl"
+    >
+      <div class="flex flex-col p-6">
+        <button
+          id="closeSidebarBtn"
+          class="absolute left-4 top-4 text-white/80 hover:text-white lg:hidden"
+        >
+          <i data-lucide="x"></i>
+        </button>
+
+        <div class="mb-8 flex items-center justify-center">
+          <img
+            src="assetsNew/logo.png"
+            alt="Monytest logo"
+            width="120"
+            class="object-cover"
+          />
+        </div>
+
+        <nav class="flex-1 space-y-2" id="sidebarNav">
+          <a
+            href="index.html"
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-black"
+          >
+            <i data-lucide="layout-dashboard"></i>
+            <span class="flex-1 text-left">Dashboard</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >3</span
+            >
+          </a>
+
+          <button
+            class="group cursor-pointer text-white flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            <i data-lucide="wifi"></i>
+            <span class="flex-1 text-left">Online now</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >0</span
+            >
+          </button>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+            data-menu-target="linesMenu"
+          >
+            <i data-lucide="user-round"></i>
+            <span class="flex-1 text-left">Lines</span>
+            <i data-lucide="chevron-down" id="linesMenuIcon"></i>
+          </button>
+
+          <!-- Dropdown -->
+          <div id="linesMenu" class="dropdown ml-8 space-y-2">
+            <div class="relative">
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <div class="space-y-4 pl-1">
+                <!-- Trial Line -->
+                <a href="trial-line.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Trial Line</span
+                  >
+                </a>
+
+                <!-- Add Line -->
+                <a href="add-line.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Add Line</span
+                  >
+                </a>
+
+                <!-- Manage Line -->
+                <a
+                  href="manage-line.html"
+                  class="flex items-center gap-2 group"
+                >
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Manage Line</span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+            data-menu-target="magMenu"
+          >
+            <i data-lucide="tv"></i>
+            <span class="flex-1 text-left">Mag</span>
+            <i data-lucide="chevron-down" id="magMenuIcon"></i>
+          </button>
+
+          <div id="magMenu" class="dropdown ml-10 space-y-2">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-4 pl-1">
+                <!-- item -->
+                <a href="add-mag.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Add Mag</span
+                  >
+                </a>
+
+                <a href="manage-mag.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white"
+                    >Manage Mag</span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+            data-menu-target="resMenu"
+          >
+            <i data-lucide="user-round-search"></i>
+            <span class="flex-1 text-left">Resellers</span>
+            <i data-lucide="chevron-down" id="resMenuIcon"></i>
+          </button>
+
+          <div id="resMenu" class="dropdown ml-10">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-4 pl-1">
+                <!-- item -->
+                <a
+                  href="add-reseller.html"
+                  class="flex items-center gap-2 group"
+                >
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Add SubReseller
+                  </span>
+                </a>
+
+                <a
+                  href="manage-reseller.html"
+                  class="flex items-center gap-2 group"
+                >
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Manage SubReseller
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="group text-white cursor-pointer flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+            data-menu-target="logMenu"
+          >
+            <i data-lucide="clock-3"></i>
+            <span class="flex-1 text-left">Log</span>
+            <i data-lucide="chevron-down" id="logMenuIcon"></i>
+          </button>
+
+          <div id="logMenu" class="dropdown ml-10">
+            <div class="relative">
+              <!-- vertical dashed line -->
+              <div
+                class="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-white/30"
+              ></div>
+
+              <!-- items -->
+              <div class="space-y-3 pl-1">
+                <!-- Credit Log -->
+                <a href="credit-log.html" class="flex items-center gap-2 group">
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Credit Log
+                  </span>
+                </a>
+
+                <a
+                  href="activity-log.html"
+                  class="flex items-center gap-2 group"
+                >
+                  <div
+                    class="dash w-2 border-t-2 border-white/30 transition-all duration-300"
+                  ></div>
+                  <span class="text-white/60 group-hover:text-white">
+                    Activity Log
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="tools.html"
+            class="group text-white cursor-pointer flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            <i data-lucide="wrench"></i>
+            <span class="flex-1 text-left">Tools</span>
+            <span
+              class="rounded-full px-2 py-0.5 text-xs font-semibold bg-slate-700 text-white"
+              >New</span
+            >
+          </a>
+        </nav>
+
+        <div class="mt-auto space-y-3">
+          <div
+            class="rounded-xl bg-black/10 dark:bg-black/20 p-4 backdrop-blur-sm"
+          >
+            <div class="mb-2 flex items-center justify-between text-white">
+              <span class="text-xs font-medium">Credit Balance</span>
+              <span class="text-2xl font-bold">9</span>
+            </div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-white/20">
+              <div
+                class="h-full w-1/3 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400"
+              ></div>
+            </div>
+          </div>
+          <button
+            class="flex text-white w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all hover:bg-white/10 hover:text-white"
+          >
+            <i data-lucide="log-out"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Navbar Component -->
+    <div class="flex-1 lg:pl-72 flex flex-col main-wrapper">
+      <!-- Header -->
+      <header
+        class="sticky top-0 z-30 border-b backdrop-blur-md border-neutral-200 dark:border-slate-700"
+      >
+        <div class="flex h-16 items-center justify-between px-4 md:px-8">
+          <div class="flex items-center gap-3 md:gap-4">
+            <button
+              id="openSidebarBtn"
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:bg-violet-50"
+            >
+              <i data-lucide="menu"></i>
+            </button>
+
+            <div class="relative hidden sm:block">
+              <i
+                data-lucide="search"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+              ></i>
+              <input
+                type="search"
+                placeholder="Search anything..."
+                class="w-60 rounded-xl bg-white py-2 pl-10 pr-4 text-sm transition-all focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 md:w-80"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 md:gap-3">
+            <button
+              id="btnApps"
+              aria-controls="appsPanel"
+              aria-expanded="false"
+              aria-label="Apps"
+              title="Apps"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="grid"></i>
+            </button>
+
+            <button
+              id="btnSettings"
+              aria-controls="settingsPanel"
+              aria-expanded="false"
+              aria-label="Settings"
+              title="Settings"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="settings"></i>
+            </button>
+
+            <button
+              id="btnDark"
+              aria-pressed="false"
+              aria-label="Toggle dark"
+              title="Toggle dark mode"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="moon"></i>
+            </button>
+
+            <button
+              id="btnFull"
+              aria-pressed="false"
+              aria-label="Fullscreen"
+              title="Fullscreen"
+              class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white transition-all hover:border-violet-500 hover:bg-violet-50"
+            >
+              <i data-lucide="maximize"></i>
+            </button>
+
+            <div
+              class="flex items-center gap-3 bg-white rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.05)] px-5 py-2"
+            >
+              <!-- Logo -->
+              <img src="assetsNew/logo.png" class="w-10 h-10 object-contain" />
+
+              <!-- Text -->
+              <div>
+                <div class="font-semibold text-sm leading-tight">MonyTest</div>
+                <div class="text-gray-400 text-xs">Resellers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex items-center justify-center">
+        <div class="main rounded-3xl p-8 shadow-2xl w-full">
+          <!-- Credit Display Section -->
+          <div class="main-content rounded-2xl p-6 mb-8 backdrop-blur-sm">
+            <div class="grid grid-cols-3 gap-4 mb-4">
+              <div>
+                <div class="text-sm mb-1">Credit</div>
+                <div class="credit-text text-2xl font-bold">98</div>
+              </div>
+              <div>
+                <div class="text-sm mb-1">Package Cost</div>
+                <div class="credit-text text-2xl font-bold">12</div>
+              </div>
+              <div>
+                <div class="text-sm mb-1">Remaining</div>
+                <div class="credit-text text-2xl font-bold">86</div>
+              </div>
+            </div>
+            <div class="relative">
+              <div class="h-3 bg-white/10 rounded-full overflow-hidden">
+                <div
+                  class="h-full w-1/2 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full"
+                ></div>
+              </div>
+              <div
+                class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+              >
+                <div
+                  class="w-6 h-6 bg-[#313a46] rounded-full shadow-lg border-2 border-orange-500 flex items-center justify-center"
+                >
+                  <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                </div>
+              </div>
+              <div
+                class="absolute -top-2 left-1/2 transform -translate-x-1/2 ml-8"
+              >
+                <span class="text-sm font-medium">50</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Container -->
+          <div class="main-content rounded-3xl p-8 backdrop-blur-sm">
+            <!-- Account Tab Content -->
+            <div class="tab-content" data-tab-content="account">
+              <!-- Username Field -->
+              <div class="mb-6">
+                <label
+                  class="text-orange-600 dark:text-blue-600 text-sm block mb-2"
+                  >Username</label
+                >
+                <div class="flex gap-3">
+                  <input
+                    type="text"
+                    class="flex-1 input-color border border-white/10 rounded-xl p-3 text-white placeholder-slate-500"
+                    placeholder="Auto-generate username"
+                    readonly
+                  />
+                  <button
+                    class="px-4 py-3 bg-slate-600/40 border border-white/10 rounded-xl text-white hover:bg-slate-600/60 transition-colors"
+                  >
+                    Generate
+                  </button>
+                </div>
+              </div>
+
+              <!-- Password Field -->
+              <div class="mb-6">
+                <label class="dark:text-slate-300 text-sm block mb-2"
+                  >Password</label
+                >
+                <input
+                  type="password"
+                  class="w-full input-color border border-white/10 rounded-xl p-3 text-white placeholder-slate-500"
+                  placeholder="Enter password"
+                />
+              </div>
+
+              <!-- Country Restriction -->
+              <div class="mb-6">
+                <label class="dark:text-slate-300 text-sm block mb-2"
+                  >Override General Country Restriction</label
+                >
+                <div class="relative">
+                  <select
+                    class="w-full input-color border border-white/10 rounded-xl p-3 text-white appearance-none"
+                  >
+                    <option>All</option>
+                    <option>Afghanistan</option>
+                    <option>Albania</option>
+                    <option>Algeria</option>
+                    <option>Andorra</option>
+                    <option>Angola</option>
+                    <option>Argentina</option>
+                    <option>Armenia</option>
+                    <option>Australia</option>
+                    <option>Austria</option>
+                    <option>Azerbaijan</option>
+                    <option>Bahamas</option>
+                    <option>Bahrain</option>
+                    <option>Bangladesh</option>
+                    <option>Barbados</option>
+                    <option>Belarus</option>
+                    <option>Belgium</option>
+                    <option>Belize</option>
+                    <option>Benin</option>
+                    <option>Bhutan</option>
+                    <option>Bolivia</option>
+                    <option>Bosnia and Herzegovina</option>
+                    <option>Botswana</option>
+                    <option>Brazil</option>
+                    <option>Brunei</option>
+                    <option>Bulgaria</option>
+                    <option>Burkina Faso</option>
+                    <option>Burundi</option>
+                    <option>Cabo Verde</option>
+                    <option>Cambodia</option>
+                    <option>Cameroon</option>
+                    <option>Canada</option>
+                    <option>Central African Republic</option>
+                    <option>Chad</option>
+                    <option>Chile</option>
+                    <option>China</option>
+                    <option>Colombia</option>
+                    <option>Comoros</option>
+                    <option>Congo (Congo-Brazzaville)</option>
+                    <option>Costa Rica</option>
+                    <option>Croatia</option>
+                    <option>Cuba</option>
+                    <option>Cyprus</option>
+                    <option>Czechia (Czech Republic)</option>
+                    <option>Denmark</option>
+                    <option>Djibouti</option>
+                    <option>Dominica</option>
+                    <option>Dominican Republic</option>
+                    <option>Ecuador</option>
+                    <option>Egypt</option>
+                    <option>El Salvador</option>
+                    <option>Equatorial Guinea</option>
+                    <option>Eritrea</option>
+                    <option>Estonia</option>
+                    <option>Eswatini</option>
+                    <option>Ethiopia</option>
+                    <option>Fiji</option>
+                    <option>Finland</option>
+                    <option>France</option>
+                    <option>Gabon</option>
+                    <option>Gambia</option>
+                    <option>Georgia</option>
+                    <option>Germany</option>
+                    <option>Ghana</option>
+                    <option>Greece</option>
+                    <option>Grenada</option>
+                    <option>Guatemala</option>
+                    <option>Guinea</option>
+                    <option>Guinea-Bissau</option>
+                    <option>Guyana</option>
+                    <option>Haiti</option>
+                    <option>Honduras</option>
+                    <option>Hungary</option>
+                    <option>Iceland</option>
+                    <option>India</option>
+                    <option>Indonesia</option>
+                    <option>Iran</option>
+                    <option>Iraq</option>
+                    <option>Ireland</option>
+                    <option>Israel</option>
+                    <option>Italy</option>
+                    <option>Jamaica</option>
+                    <option>Japan</option>
+                    <option>Jordan</option>
+                    <option>Kazakhstan</option>
+                    <option>Kenya</option>
+                    <option>Kiribati</option>
+                    <option>Kuwait</option>
+                    <option>Kyrgyzstan</option>
+                    <option>Laos</option>
+                    <option>Latvia</option>
+                    <option>Lebanon</option>
+                    <option>Lesotho</option>
+                    <option>Liberia</option>
+                    <option>Libya</option>
+                    <option>Liechtenstein</option>
+                    <option>Lithuania</option>
+                    <option>Luxembourg</option>
+                    <option>Madagascar</option>
+                    <option>Malawi</option>
+                    <option>Malaysia</option>
+                    <option>Maldives</option>
+                    <option>Mali</option>
+                    <option>Malta</option>
+                    <option>Marshall Islands</option>
+                    <option>Mauritania</option>
+                    <option>Mauritius</option>
+                    <option>Mexico</option>
+                    <option>Micronesia</option>
+                    <option>Moldova</option>
+                    <option>Monaco</option>
+                    <option>Mongolia</option>
+                    <option>Montenegro</option>
+                    <option>Morocco</option>
+                    <option>Mozambique</option>
+                    <option>Myanmar</option>
+                    <option>Namibia</option>
+                    <option>Nauru</option>
+                    <option>Nepal</option>
+                    <option>Netherlands</option>
+                    <option>New Zealand</option>
+                    <option>Nicaragua</option>
+                    <option>Niger</option>
+                    <option>Nigeria</option>
+                    <option>North Korea</option>
+                    <option>North Macedonia</option>
+                    <option>Norway</option>
+                    <option>Oman</option>
+                    <option>Pakistan</option>
+                    <option>Palau</option>
+                    <option>Palestine State</option>
+                    <option>Panama</option>
+                    <option>Papua New Guinea</option>
+                    <option>Paraguay</option>
+                    <option>Peru</option>
+                    <option>Philippines</option>
+                    <option>Poland</option>
+                    <option>Portugal</option>
+                    <option>Qatar</option>
+                    <option>Romania</option>
+                    <option>Russia</option>
+                    <option>Rwanda</option>
+                    <option>Saint Kitts and Nevis</option>
+                    <option>Saint Lucia</option>
+                    <option>Saint Vincent and the Grenadines</option>
+                    <option>Samoa</option>
+                    <option>San Marino</option>
+                    <option>Sao Tome and Principe</option>
+                    <option>Saudi Arabia</option>
+                    <option>Senegal</option>
+                    <option>Serbia</option>
+                    <option>Seychelles</option>
+                    <option>Sierra Leone</option>
+                    <option>Singapore</option>
+                    <option>Slovakia</option>
+                    <option>Slovenia</option>
+                    <option>Solomon Islands</option>
+                    <option>Somalia</option>
+                    <option>South Africa</option>
+                    <option>South Korea</option>
+                    <option>South Sudan</option>
+                    <option>Spain</option>
+                    <option>Sri Lanka</option>
+                    <option>Sudan</option>
+                    <option>Suriname</option>
+                    <option>Sweden</option>
+                    <option>Switzerland</option>
+                    <option>Syria</option>
+                    <option>Tajikistan</option>
+                    <option>Tanzania</option>
+                    <option>Thailand</option>
+                    <option>Timor-Leste</option>
+                    <option>Togo</option>
+                    <option>Tonga</option>
+                    <option>Trinidad and Tobago</option>
+                    <option>Tunisia</option>
+                    <option>Turkey</option>
+                    <option>Turkmenistan</option>
+                    <option>Tuvalu</option>
+                    <option>Uganda</option>
+                    <option>Ukraine</option>
+                    <option>United Arab Emirates</option>
+                    <option>United Kingdom</option>
+                    <option>United States</option>
+                    <option>Uruguay</option>
+                    <option>Uzbekistan</option>
+                    <option>Vanuatu</option>
+                    <option>Vatican City</option>
+                    <option>Venezuela</option>
+                    <option>Vietnam</option>
+                    <option>Yemen</option>
+                    <option>Zambia</option>
+                    <option>Zimbabwe</option>
+                  </select>
+                  <div
+                    class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none"
+                  >
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Package Selection -->
+              <div class="mb-6">
+                <label class="dark:text-slate-300 text-sm block mb-2"
+                  >Packages</label
+                >
+                <div class="relative">
+                  <select
+                    class="w-full input-color border border-white/10 rounded-xl p-3 text-white appearance-none"
+                  >
+                    <option>Select Package (Cost: 12 credits)</option>
+                  </select>
+                  <div
+                    class="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none"
+                  >
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Add Note Button -->
+              <div class="mb-8">
+                <button
+                  class="cursor-pointer flex items-center gap-2 text-orange-400 hover:text-orange-300 transition-colors"
+                >
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  Add Note
+                </button>
+              </div>
+
+              <!-- Contact Information -->
+              <div class="space-y-4 mb-8">
+                <!-- Phone -->
+                <div
+                  class="bg-slate-700/20 border border-white/5 rounded-xl p-4"
+                >
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">🇪🇬</span>
+                    <div>
+                      <div class="text-white font-medium">Phone</div>
+                      <input
+                        id="phoneInput"
+                        type="number"
+                        class="text-slate-400 text-sm input-color rounded-lg p-2 mt-1"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- WhatsApp -->
+                <div
+                  class="bg-slate-700/20 border border-white/5 rounded-xl p-4"
+                >
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <span class="text-2xl">🇪🇬</span>
+                      <div>
+                        <div class="text-white font-medium">WhatsApp</div>
+                        <input
+                          id="whatsappInput"
+                          type="number"
+                          class="text-slate-400 text-sm input-color rounded-lg p-2 mt-1"
+                          value=""
+                        />
+                      </div>
+                    </div>
+                    <button
+                      class="px-3 py-1.5 bg-slate-600/40 border border-white/10 rounded-lg text-white text-sm hover:bg-slate-600/60 transition-colors"
+                      data-copy-phone="#phoneInput"
+                      data-fill-targets="#whatsappInput"
+                    >
+                      Copy from Phone
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Telegram -->
+                <div
+                  class="bg-slate-700/20 border border-white/5 rounded-xl p-4"
+                >
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <span class="text-2xl">🇪🇬</span>
+                      <div>
+                        <div class="text-white font-medium">Telegram</div>
+                        <input
+                          id="telegramInput"
+                          type="number"
+                          class="text-slate-400 text-sm input-color rounded-lg p-2 mt-1"
+                          value=""
+                        />
+                      </div>
+                    </div>
+                    <button
+                      class="px-3 py-1.5 bg-slate-600/40 border border-white/10 rounded-lg text-white text-sm hover:bg-slate-600/60 transition-colors"
+                      data-copy-phone="#phoneInput"
+                      data-fill-targets="#telegramInput"
+                    >
+                      Copy from Phone
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Warning Message -->
+              <div
+                class="bg-orange-500/10 border border-orange-500/20 rounded-xl p-4 mb-6"
+              >
+                <div class="flex items-center gap-2 text-orange-400">
+                  <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                  <span class="text-sm"
+                    >This action will consume 12 credits</span
+                  >
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex justify-end gap-4">
+                <button
+                  class="px-6 py-3 bg-slate-600/40 border border-white/10 rounded-xl text-white hover:bg-slate-600/60 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  class="px-6 py-3 bg-orange-500 text-white rounded-xl hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/30"
+                >
+                  Create Line
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Tab functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const tabButtons = document.querySelectorAll("[data-tab]");
+        const tabContents = document.querySelectorAll("[data-tab-content]");
+
+        tabButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const targetTab = button.getAttribute("data-tab");
+
+            // Remove active states
+            tabButtons.forEach((btn) => {
+              btn.classList.remove(
+                "text-white",
+                "border-b-2",
+                "border-orange-500",
+                "text-orange-500"
+              );
+              btn.classList.add("text-slate-400");
+            });
+
+            tabContents.forEach((content) => {
+              content.style.display = "none";
+            });
+
+            // Add active state to clicked button
+            button.classList.remove("text-slate-400");
+            button.classList.add(
+              "text-white",
+              "border-b-2",
+              "border-orange-500",
+              "text-orange-500"
+            );
+
+            // Show corresponding content
+            const targetContent = document.querySelector(
+              `[data-tab-content="${targetTab}"]`
+            );
+            if (targetContent) {
+              targetContent.style.display = "block";
+            }
+          });
+        });
+
+        // Initialize Lucide icons
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons();
+        }
+
+        // Copy phone functionality (supports selectors and fill-targets)
+        document.querySelectorAll("[data-copy-phone]").forEach((button) => {
+          button.addEventListener("click", () => {
+            let source = button.getAttribute("data-copy-phone") || "";
+            let phoneNumber = source;
+
+            // If attribute is a selector (starts with #), read value from that input
+            if (source && source.trim().startsWith("#")) {
+              const srcEl = document.querySelector(source.trim());
+              if (srcEl) phoneNumber = srcEl.value;
+            }
+
+            // Fallback: try to find an input near the button
+            if (!phoneNumber) {
+              const nearbyInput = button.parentElement.querySelector("input");
+              if (nearbyInput) phoneNumber = nearbyInput.value;
+            }
+
+            if (!phoneNumber) return;
+
+            navigator.clipboard.writeText(phoneNumber).then(() => {
+              const originalText = button.textContent;
+              button.textContent = "Copied!";
+              setTimeout(() => {
+                button.textContent = originalText;
+              }, 2000);
+            });
+
+            // If button has fill targets, set their values
+            const fillTargets = button.getAttribute("data-fill-targets");
+            if (fillTargets) {
+              fillTargets
+                .split(",")
+                .map((s) => s.trim())
+                .forEach((sel) => {
+                  const target = document.querySelector(sel);
+                  if (target) target.value = phoneNumber;
+                });
+            }
+          });
+        });
+
+        // Generate username functionality
+        const generateButton = document.querySelector("button");
+        if (generateButton && generateButton.textContent.includes("Generate")) {
+          generateButton.addEventListener("click", () => {
+            const usernameInput = document.querySelector("input[readonly]");
+            const randomUsername =
+              "user_" + Math.random().toString(36).substr(2, 9);
+            usernameInput.value = randomUsername;
+          });
+        }
+
+        // Remove country tags
+        document
+          .querySelectorAll(
+            ".bg-slate-600\\/40 button, .bg-orange-500\\/20 button"
+          )
+          .forEach((button) => {
+            button.addEventListener("click", (e) => {
+              e.stopPropagation();
+              button.parentElement.remove();
+            });
+          });
+      });
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
